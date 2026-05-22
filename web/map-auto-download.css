@@ -1,0 +1,78 @@
+.lazy-download-indicator {
+    position: fixed;
+    top: 70px;
+    right: 20px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    padding: 16px;
+    z-index: 10000;
+    min-width: 300px;
+    max-width: 400px;
+    display: none;
+    animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.lazy-download-content {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.lazy-download-spinner {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border: 3px solid #e3f2fd;
+    border-top-color: #1d81f9;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.lazy-download-text {
+    flex: 1;
+}
+
+.lazy-download-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #002351;
+    margin-bottom: 4px;
+}
+
+.lazy-download-project {
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 6px;
+    font-weight: 500;
+}
+
+.lazy-download-status {
+    font-size: 12px;
+    color: #1d81f9;
+    font-weight: 500;
+}
+
+@media (max-width: 768px) {
+    .lazy-download-indicator {
+        top: 60px;
+        right: 10px;
+        left: 10px;
+        min-width: auto;
+    }
+}

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    .map-status-indicator {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      background-color: rgba(0, 0, 0, 0.7);
+      color: white;
+      padding: 5px 10px;
+      border-radius: 4px;
+      font-size: 12px;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .error-field {
+      border: 2px solid #ff3333 !important;
+      background-color: #fff8f8 !important;
+    }
+
+    .error-message {
+      font-size: 12px;
+      color: #ff3333;
+      margin-top: 2px;
+    }
+  </style>
+  <title>Project Details</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <link rel="stylesheet" href="/web/css/mapbox-gl.css" />
+
+  <link rel="stylesheet" href="/web/css/bootstrap4.0.0.min.css"
+    integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+  <script src="/web/js/mapbox-gl.js"></script>
+  <script src="/web/env.js"></script>
+  <link rel="stylesheet" type="text/css" href="/web/style.css">
+  <link rel="stylesheet" type="text/css" href="/web/project.css">
+
+  <link rel="icon" href="/web/favicon.ico" />
+  <meta charset="UTF-8">
+</head>
+<body>
+  <div class="fullscreen-container">
+    <div id="mapView" class="view-container hidden-view">
+      <div id="mapContainer">
+        <div id="map"></div>
+        <div class="locate-container">
+          <button id="locateBtn" class="locate-btn" onclick="locateMe()">
+            <svg xmlns="http://www.w3.org/2000/svg" x="0" y="0" width="20" height="20" viewBox="0 0 48 48" fill="black">
+              <path d="M 23.970703 1.9726562 A 2.0002 2.0002 0 0 0 22 4 L 22 7.1289062 C 14.230597 8.0473901 8.0473894 14.230601 7.1289062 22 L 4 22 A 2.0002 2.0002 0 1 0 4 26 L 7.1289062 26 C 8.0473894 33.769399 14.230597 39.95261 22 40.871094 L 22 44 A 2.0002 2.0002 0 1 0 26 44 L 26 40.871094 C 33.769403 39.95261 39.952611 33.769399 40.871094 26 L 44 26 A 2.0002 2.0002 0 1 0 44 22 L 40.871094 22 C 39.952611 14.230601 33.769403 8.0473901 26 7.1289062 L 26 4 A 2.0002 2.0002 0 0 0 23.970703 1.9726562 z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    
+    <div id="cameraView" class="view-container">
+      <div id="cameraContainer">
+        <img id="cameraFeed" alt="Camera feed" />
+        <div id="cameraRefreshContainer" class="camera-refresh-container" style="display: none;">
+          <button id="cameraRefreshBtn" class="camera-refresh-btn" onclick="refreshCameraFeed()">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="black">
+              <path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-overlay" style="height:80px;">
+
+      <div class="title-container">
+        <div class="arrow-container d-flex align-items-center" id="backArrow" style="cursor: pointer;">
+          <img src="/web/icons/leftarrow.svg" alt="Back arrow" />
+          <p id="projectTitle" class="project-name mb-0 ml-3"></p>
+        </div>
+      </div>
+
+      <div class="top-right-buttons" style="margin-right:10px;cursor: pointer;">
+        <!-- Satellite count-->
+        <div id="satelliteCountContainer" class="satellite-count-Container">
+          <img src="/web/icons/satellite.svg" alt="satellite icon">
+        </div>
+        <div class="view-toggle selected-left d-flex" id="viewToggle" onclick="toggleMapCamera()">
+          <!-- Camera View -->
+          <div class="camera-view-container d-flex align-items-center justify-content-center">
+            <img class="camera-active" src="/web/icons/camera-view-active.svg" alt="Camera View Active" />
+            <img class="camera-inactive" src="/web/icons/camera-view-inactive.svg" alt="Camera View Inactive" />
+          </div>
+
+          <!-- Map View -->
+          <div class="map-view-container d-flex align-items-center justify-content-center">
+            <img class="map-active" src="/web/icons/map-view-active.svg" alt="Map View Active" />
+            <img class="map-inactive" src="/web/icons/map-view-inactive.svg" alt="Map View Inactive" />
+          </div>
+        </div>
+
+        <img style="height:35px;width:35px" class="offline-view" src="/web/icons/offline-view.svg" alt="Offline view"
+          onclick="showOfflineMaps()" />
+
+        <div class="moreoptions">
+          <img class="more-options" src="/web/icons/more-options.svg" alt="More options" id="moreOptionsIcon"
+            style="cursor: pointer;height:18px;width:4px;" />
+
+        </div>
+
+        <!-- Dropdown Menu -->
+        <div class="more-options-container d-none" id="moreOptionsMenu">
+          <div class="menu-item d-flex align-items-center" id="saveMapsOption">
+            <div class="save-image">
+              <img src="/web/icons/save-icon.svg" alt="Save" class="save-option-icon" />
+            </div>
+            <span onclick="sendData()" class="options-text" id="sendDataBtn">Save projects</span>
+          </div>
+          <div class="menu-item d-flex align-items-center" id="logoutOption">
+            <div class="logout-image">
+              <img src="/web/icons/logout-icon.svg" alt="Logout" class="logout-option-icon" />
+            </div>
+            <span class="options-text-logout">Logout</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div id="bottomPanel" class="bottom-panel">
+    <div class="drag-handle" id="dragHandle"></div>
+    <div class="icons-name-list d-flex">
+      <div class="icon-name-container selected" onclick="switchTab('basicInfo')">
+        <img style="height:16px;width:18px;" src="/web/icons/hamburger.svg" alt="">
+        <span class="caption-style">Basic</span>
+      </div>
+      <div class="icon-name-container" onclick="switchTab('capture')">
+        <img style="height:19px;width:20px;" src="/web/icons/camera.svg" alt="">
+        <span class="caption-style">Capture</span>
+      </div>
+      <div class="icon-name-container" onclick="switchTab('downguys')">
+        <img style="height:13px;width:14px;" src="/web/icons/down-arrow.svg" alt="">
+        <span class="caption-style">Down</span>
+      </div>
+      <div class="icon-name-container" onclick="switchTab('images')">
+        <img style="height:20px;width:17px;" src="/web/icons/image.svg" alt="">
+        <span class="caption-style">Images</span>
+      </div>
+    </div>
+    
+    <div class="form-section">
+      <div id="poleFormContainer"></div>
+    </div>
+
+    <div class="bottom-project-buttons d-flex justify-content-between">
+      <button class="clear-marker-button" onclick="cancelPoleForm()"> Clear Marker</button>
+      <button class="save-upload-button" onclick="saveAndUploadMarker()">Save & Upload</button>
+    </div>
+  </div>
+
+  <div class="offlineview-container" id="offlineMapsModal" style="display: none;">
+    <div class="offline-header d-flex justify-content-between align-items-center px-3">
+      <p class="offline-header-text mb-0">Available Offline Maps</p>
+      <div class="close-container" style="cursor: pointer;" onclick="hideOfflineMaps()">
+        <img src="/web/icons/close.svg" alt="Close" style="height:27px;width:27px;">
+      </div>
+    </div>
+
+    <div class="offline-maps-container px-3">
+      <ul id="offlineMapsList" class="offline-maps-list p-0 m-0">
+        <p>Loading offline maps...</p>
+      </ul>
+    </div>
+
+    <button type="button" onclick="navigateToMapDownload()"
+      class="btn btn-primary manage-btn d-flex align-items-center justify-content-center">
+      <span class="add-icon-text">Manage offline maps</span>
+    </button>
+  </div>
+
+
+  <!-- Bootstrap 4 JS dependencies -->
+  <script src="/web/js/jquery-3.2.1.slim-4.0.0.min.js"></script>
+  <script src="/web/js/popper-4.0.0.min.js"></script>
+  <script src="/web/js/bootstrap4.0.0.min.js"></script>
+
+  <!-- JavaScript file -->
+  <script src="/web/map-auto-download.js"></script>
+  <script src="/web/project.js"></script>
+</body>
+</html>

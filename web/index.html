@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ropoli Projects</title>
+    <link rel="icon" href="/web/favicon.ico" />
+    <!-- Bootstrap 4 CSS CDN -->
+    <link rel="stylesheet" href="/web/css/bootstrap4.5.2.min.css" />
+    <link rel="stylesheet" href="/web/index.css">
+    <link rel="stylesheet" href="/web/map-auto-download.css" />
+</head>
+<body>
+    <div class="container">
+        <div class="top-panel d-flex flex-column align-items-center justify-content-center">
+            <div id="syncContainer" class="top-first-div w-100 mb-2">
+                <div class="child-div-1">
+                    <!-- Left side: Icon + Text -->
+                    <div class="d-flex align-items-center" style="gap:10px;">
+                        <img src="/web/icons/syn-offline.svg" alt="">
+                        <span class="sync-text">Sync Offline Projects</span>
+                    </div>
+
+                    <!-- Right side: Icon -->
+                    <div class="d-flex justify-content-center" id="syncBadge" style="height: 28px; width: 28px; background-color: #b0c8dd; border-radius: 50%;margin-right: 6px;">
+                        <p class="d-flex justify-content-center" style="color: rgba(29, 129, 249, 1);">0</p>
+                    </div>
+                </div>
+
+                <!-- Bottom area: fixed height with buttons -->
+                <div class="child-div-2 mt-1">
+                    <button id="syncOfflineProjectsBtn" onclick="syncOfflineProjects()" style="background: rgba(235, 128, 58, 0.12);border:none;border-radius: 10px;" class="btn btn-secondary w-50 h-100 d-flex flex-column align-items-center justify-content-center">
+                        <img src="/web/icons/cloud.svg" alt="" style="height: 24px;width:24px; margin-bottom: 8px;">
+                        <span class="buttons-text" style="color: rgba(235, 128, 58, 1);">Sync to Cloud</span>
+                    </button>
+                    <button id="syncUsbBtn" onclick="openBackupModal()" style="background: #e9ecef;border:none;border-radius: 10px;" class="btn btn-primary w-50 h-100 d-flex flex-column align-items-center justify-content-center">
+                        <img src="/web/icons/usb.svg" alt="" style="height: 24px;width:24px; margin-bottom: 8px;">
+                        <span class="buttons-text" style="color: rgba(0, 35, 81, 1);">Backup to USB</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="top-second-div w-100">
+                <button type="button" class="btn btn-primary d-flex align-items-center justify-content-center" style="height: 70px; width: 100%; border-radius: 8px;" onclick="createProject()">
+                    <span style="font-size: 24px; font-weight: bold; line-height: 1; margin-right: 10px;">
+                        <img src="/web/icons/add.svg" alt="">
+                    </span>
+                    <span class="add-icon-text">Create New Project</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="bottom-panel d-flex flex-column align-items-start justify-content-start py-3"
+        style="border-radius: 10px;background: rgba(255, 255, 255, 1); width: 100vw; height: 70%;">
+            <!-- Project List Title -->
+            <div class="w-100 mb-3">
+                <span class="mb-0 projectlist-heading">Project List (<span id="projectCount">0</span>)</span>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="w-100 mb-3">
+                <div class="input-group" style="position: relative;">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text bg-white border-right-0">
+                            <img src="/web/icons/search.svg" alt="Search" style="width: 16px; height: 16px;">
+                        </span>
+                    </div>
+                    <input style="height: 42px;" type="text" id="searchBar" class="form-control border-left-0" placeholder="Search Projects">
+                    
+                    <!-- Clear button -->
+                    <div id="clearSearchBtn" 
+                    style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%); cursor: pointer; z-index: 10; padding: 4px; transition: opacity 0.2s ease;" class="hidden">
+                        <img src="/web/icons/searchBarClear.svg" alt="Clear" style="width: 16px; height: 16px; opacity: 0.5;">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sort Buttons Row -->
+            <div class="w-100 mb-3">
+                <div class="name-date-sortcontainer d-flex" style="gap: 8px;">
+                    <button id="sortNameBtn" class="sort-button d-flex align-items-center justify-content-center" style="gap: 8px;">
+                        <span>Sort By Name</span>
+                        <img id="nameSortIcon" src="/web/icons/down-inactive.svg" alt="Sort" style="height:14px; width:8px;">
+                    </button>
+                    <button id="sortDateBtn" class="sort-button active d-flex align-items-center justify-content-center" style="gap: 8px;">
+                        <span>Sort By Date</span>
+                        <img id="dateSortIcon" src="/web/icons/down-active.svg" alt="Sort" style="height:14px; width:8px;">
+                    </button>
+                </div>
+            </div>
+
+            <!-- Pagination Controls -->
+            <div id="paginationControls" class="pagination-controls w-100 d-flex justify-content-between align-items-center mb-3">
+                <button id="prevPageBtn" class="pagination-btn" onclick="prevPage()" disabled>
+                    <img src="/web/icons/chevron-left.svg" alt="Previous" style="width: 12px; height: 12px;">
+                </button>
+                
+                <span class="pagination-info">Page <span id="currentPage">1</span> of <span id="totalPages">1</span></span>
+                
+                <button id="nextPageBtn" class="pagination-btn" onclick="nextPage()" disabled>
+                    <img src="/web/icons/chevron-right.svg" alt="Next" style="width: 12px; height: 12px;">
+                </button>
+            </div>
+
+            <div id="noResults" style="text-align: center; font-size: 20px; color: #7f8c8d; margin: 30px 0; display: none;">No matching projects found</div>
+
+            <!-- Project List Scrollable Container -->
+            <div id="projectListContainer" style="overflow-y: auto; padding: 0px 7px 0px 0px; flex: 1; width: 100%;">
+                <ul id="projectList"></ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Fullscreen USB Backup Overlay -->
+    <div id="backupModal" class="sync-usb-container">
+        <div class="backup-text-container d-flex justify-content-between">
+            <span>Backup projects to USB drive</span>
+            <img src="/web/icons/close.svg" alt="" style="width: 25px; height: 25px; cursor: pointer;" onclick="closeBackupModal()">
+        </div>
+        
+        <div class="drive-info-container">
+            <p class="usb-drive-text">USB drive</p>
+            <div class="dropdown-button-container d-flex flex-row">
+                <div class="dropdown" style="flex: 1;">
+                    <select id="usbDriveSelect" class="btn btn-outline-secondary d-flex justify-content-between align-items-center" style="width: 100%; height: 46px; padding: 0 25px; font-size: 13px; text-align: left;">
+                        <option value="">No device connected</option>
+                    </select>
+                </div>
+                <button class="sync-drive-button" onclick="refreshDrives()">
+                    <img src="/web/icons/sync-drive.svg" alt="" style="height:20px;width:20px;">
+                </button>
+            </div>
+            <div class="status-container">
+                <span>Status&nbsp;&nbsp;</span>
+                <span id="usbStatus" class="not-connected">Not Connected</span>
+            </div>
+            <div class="mount-unmount-container d-flex justify-content-between align-items-center">
+                <button id="mountBtn" class="mount-button" onclick="mountDrive()" disabled>Mount drive</button>
+                <button id="unmountBtn" class="unmount-button" onclick="unmountDrive()" disabled>Unmount drive</button>
+            </div>
+        </div>
+        
+        <div class="available-required-status d-flex justify-content-between align-items-center">
+            <span>Available space : <span id="availableSpace">-- GB</span></span>
+            <span>Required space : <span id="requiredSpace">-- GB</span></span>
+        </div>
+        
+        <div class="backup-projects-list">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <span class="usb-drive-text">Select project to backup</span>
+            </div>
+            <div id="backupProjectList" class="list-group">
+                <div class="loading-projects">Loading projects...</div>
+            </div>
+        </div>
+
+        <div class="start-backup-container">
+            <button id="startBackupBtn" class="backup-button" onclick="startBackup()" disabled>Start backup</button>
+        </div>
+    </div>
+
+    <!-- Progress Modal -->
+    <div id="backupProgressModal" class="modal">
+        <div class="modal-content">
+            <span class="backup-progress">Backup in Progress</span>
+
+            <!-- File name and percentage row -->
+            <div class="d-flex justify-content-between align-items-center mb-2 mt-3">
+                <span class="progress-label" id="currentProjectName">Preparing...</span>
+                <span class="percentage" id="currentProjectPercent">0%</span>
+            </div>
+
+            <!-- Customized progress bar -->
+            <div class="progress" style="height: 17px; border-radius: 10px; overflow: hidden;">
+                <div id="currentProjectBar" class="progress-bar bg-primary" role="progressbar" style="width: 0%; border-radius: 10px;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+            </div>
+
+            <!-- Overall progress -->
+            <div class="d-flex justify-content-between align-items-center mb-2 mt-3">
+                <span class="progress-label">Overall progress</span>
+                <span class="percentage" id="overallPercent">0%</span>
+            </div>
+
+            <!-- Customized progress bar -->
+            <div class="progress" style="height: 17px; border-radius: 10px; overflow: hidden;">
+                <div id="overallProgressBar" class="progress-bar bg-primary" role="progressbar" style="width: 0%; border-radius: 10px;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+            </div>
+            
+            <div class="d-flex mt-3">
+                <span class="estimated-time-text">Estimated time remaining :</span>
+                <span class="estimated-time ml-2" id="timeRemaining">Calculating...</span>
+            </div>
+
+            <div class="progress-cancel-container">
+                <button class="progress-cancel-button" onclick="cancelBackup()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Result Modal -->
+    <div id="backupResultModal" class="modal">
+        <div class="modal-content backup-success-container" style="display: block;">
+            <div class="backup-text-container d-flex justify-content-between">
+                <span class="backup-progress" id="resultTitle">Backup Complete</span>
+                <img src="/web/icons/close.svg" alt="" style="width: 25px; height: 25px; cursor: pointer;" onclick="closeResultModal()">
+            </div>
+
+            <div id="resultIcon" class="d-flex flex-column backup-success-image justify-content-center success">
+                <img src="/web/icons/backup-success.svg" alt="" style="height:145px;width:275px;">
+                <span class="backup-text-container mt-4" style="color:rgba(29, 129, 249, 1);font-size: 16px;" id="resultMessage">Backup completed successfully</span>
+            </div>
+            
+            <div id="resultDetails" style="display: none;" class="backup-success-list list-unstyled w-100 mt-4"></div>
+
+            <div class="progress-cancel-container mt-2">
+                <button style="background: rgba(29, 129, 249, 1);" class="progress-cancel-button" onclick="closeResultModal()">Ok</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cloud Sync Modal -->
+    <div id="syncModal" class="sync-usb-container">
+        <div class="backup-text-container d-flex justify-content-between">
+            <span>Sync projects to cloud</span>
+            <img src="/web/icons/close.svg" alt="" style="width: 25px; height: 25px; cursor: pointer;" onclick="closeSyncModal()">
+        </div>
+        
+        <div class="available-required-status d-flex justify-content-between align-items-center">
+            <span>Projects to sync: <span id="pendingSyncCount">0</span></span>
+            <span>Selected: <span id="selectedSyncCount">0</span></span>
+        </div>
+        
+        <div class="backup-projects-list">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <span class="usb-drive-text">Select projects to sync</span>
+            </div>
+            <div id="syncProjectList" class="list-group">
+                <div class="loading-projects">Loading projects...</div>
+            </div>
+        </div>
+
+        <div class="start-backup-container">
+            <button id="startSyncBtn" class="backup-button" onclick="startCloudSync()" disabled>Start sync</button>
+        </div>
+    </div>
+    
+    <!-- Sync Progress Modal -->
+    <div id="syncProgressModal" class="modal">
+        <div class="modal-content">
+            <span class="backup-progress">Sync in Progress</span>
+
+            <div class="d-flex justify-content-between align-items-center mb-2 mt-3">
+                <span class="progress-label" id="syncProjectName">Preparing...</span>
+                <div class="spinner"></div>
+            </div>
+
+            <div class="d-flex mt-3">
+                <span class="estimated-time-text">Projects synced: </span>
+                <span class="estimated-time ml-2" id="syncProgressCount">0 / 0</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Project Name Modal -->
+    <div id="projectNameModal" class="modal">
+        <div class="modal-content" style="max-width: 400px;">
+            <div class="backup-text-container d-flex justify-content-between mb-3">
+                <span>Create New Project</span>
+                <img src="/web/icons/close.svg" alt="" style="width: 25px; height: 25px; cursor: pointer;" onclick="closeProjectNameModal()">
+            </div>
+            
+            <div class="form-group">
+                <label for="projectNameInput" class="pole-edit-text">Project Name:</label>
+                <input type="text" id="projectNameInput" class="form-control" placeholder="Enter project name" maxlength="30" style="height: 46px; font-size: 16px;">
+                <small id="projectNameError" class="text-danger mt-2" style="display: none; font-size: 14px;"></small>
+                <small class="text-muted">3-30 characters, must contain letters or numbers</small>
+            </div>
+            
+            <div class="d-flex justify-content-between mt-4" style="gap: 10px;">
+                <button class="project-create-cancel" onclick="closeProjectNameModal()" style="flex: 1;">Cancel</button>
+                <button class="project-create" onclick="validateAndCreateProject()" style="flex: 1;">Create Project</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- jQuery, Popper.js, and Bootstrap JS -->
+    <script src="/web/js/jquery-3.5.1.slim.min.js"></script>
+    <script src="/web/js/popper.min.js"></script>
+    <script src="/web/js/bootstrap.min.js"></script>
+    <script src="/web/script.js"></script>
+    <script src="/web/map-auto-download.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Live Camera Feed</title>
+  <style>
+    body { font-family: Arial, sans-serif; }
+    img { max-width: 80%; height: auto; border: 1px solid #999; }
+  </style>
+</head>
+<body>
+  <h1>Live Camera Feed</h1>
+  <img id="cameraFeed" alt="Camera feed will appear here">
+
+  <!-- Load Socket.IO from the same server (port 3000) -->
+  <script src="/socket.io/socket.io.js"></script>
+  <script>
+    const socket = io(); // Connect to server that served this page
+
+    socket.on('camera-frame', (data) => {
+      // 'data' is an ArrayBuffer-like data from the Buffer in Node
+      const blob = new Blob([data], { type: 'image/jpeg' });
+      const url = URL.createObjectURL(blob);
+      document.getElementById('cameraFeed').src = url;
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+  </script>
+</body>
+</html>

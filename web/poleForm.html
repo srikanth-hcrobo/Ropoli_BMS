@@ -1,0 +1,67 @@
+<div id="poleInformation" style="display:none;">
+  <input type="hidden" id="markerId" />
+  
+  <!-- Basic Info Tab -->
+  <div id="basicInfo" class="tab-content active">
+    <div class="expandable-panel">
+      <div class="panel-header">
+        <span class="required-text">Required information</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="panel-content">
+       
+        <div class="formRow">
+          <label class="pole-name" for="poleName">
+            Pole Name <span style="color: red">*</span>
+          </label>
+          <input type="text" id="poleName" required placeholder="Pole Name" />
+        </div>
+
+        <div class="formRow">
+          <label class="ropoli-id" for="ropoliId">
+            Ropoli ID <span style="color: red">*</span>
+          </label>
+          <input type="text" id="ropoliId" required placeholder="Hardware ID (auto-filled)" />
+        </div>
+
+        <div class="formRow completion-row">
+          <label for="poleCompleted" style="display: flex; align-items: center; cursor: pointer; justify-content: flex-end;">
+          <span class="mark-pole">Mark pole as completed</span>
+            <input type="checkbox" id="poleCompleted" style="width: 20px; height: 20px; margin-left: 5px; margin-right: 5px;">
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="capture" class="tab-content">
+    <div class="expandable-panel">
+      <div class="panel-header">
+        <span class="camera-capture-text">LiDAR & Camera Captures</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="panel-content">
+        <p class="capture-data">Capture LiDAR and Camera data for this pole location</p>
+        <div id="capturesList"><em class="no-capture-text">No captures yet</em></div>
+        <button style="background: rgba(16, 79, 139, 1);" type="button" id="captureLidarBtn" class="action-btn" onclick="captureLidarForMarker()" >Capture LiDAR &amp; Camera</button>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Downguys Tab -->
+  <div id="downguys" class="tab-content">
+    <div id="downguy-container"></div>
+    <button type="button" id="addDownguyBtn" class="action-btn">Add Downguy 1</button>
+  </div>
+  
+  <!-- Images Tab -->
+  <div id="images" class="tab-content">
+    <div class="formRow">
+      <label class="attach-images">Attach Local Images:</label>
+      <input  class="multiple-file" type="file" multiple id="poleImages" accept="image/*" />
+    </div>
+    <div class="formRow">
+      <div class="no-capture-text" id="fileList">No Files Chosen</div>
+    </div>
+  </div>
+</div>

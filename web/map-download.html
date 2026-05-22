@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Offline Map Manager</title>
+
+  <!-- Mapbox Dependencies -->
+  <link rel="stylesheet" href="/web/css/mapbox-gl.css" />
+  <link rel="stylesheet" href="/web/css/mapbox-gl-draw.css" type="text/css" />
+  <link rel="stylesheet" href="/web/css/mapbox-gl-geocoder.css" type="text/css" />
+  <script src="/web/js/mapbox-gl.js"></script>
+  <script src="/web/js/mapbox-gl-draw.js"></script>
+  <script src="/web/js/mapbox-gl-geocoder.min.js"></script>
+
+  <!-- Bootstrap 4 -->
+  <link href="css/bootstrap4.0.0.min.css" rel="stylesheet" />
+  
+  <!-- Environment Script -->
+  <script src="/web/env.js"></script>
+  <link rel="icon" href="/web/favicon.ico" />
+  
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="/web/map-download.css" />
+</head>
+
+<body class="h-100">
+  <div class="offlinemaps-container">
+    <!-- Header with back button -->
+    <div class="offline-top">
+      <img id="backArrow" src="/web/icons/leftarrow.svg" alt="Back arrow" />
+      <span class="offline-text">Offline Map Manager</span>
+    </div>
+
+    <!-- Accordion Section -->
+    <div class="downloadmap-text">
+      <div class="accordion" id="mapAccordion">
+        <div class="card">
+          <div class="card-header p-0" id="headingOne">
+            <button class="btn btn-link collapsed" type="button" data-toggle="collapse" data-target="#collapseOne"
+              aria-expanded="false" aria-controls="collapseOne">
+              <span class="download-text">How to download a map area</span>
+              <span class="chevron-indicator">▼</span>
+            </button>
+          </div>
+
+          <div id="collapseOne" class="collapse" aria-labelledby="headingOne" data-parent="#mapAccordion">
+            <div class="card-body">
+              <span style="font-size:12px;color: rgba(0, 35, 81, 1);font-weight: 500;font-family:'Roboto', sans-serif;">Use
+                the polygon tool to draw an area on the map that you want to save
+                for offline use. Enter a name, select zoom levels, and click </span>
+              <span style="font-size:12px;color:rgba(255, 112, 47, 1);font-weight: 900;font-family:'Roboto', sans-serif;">"Download
+                selected region".</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="map-container" id="map">
+      <!-- Overlay Controls -->
+      <div class="map-search">
+        <div class="input-group">
+          <div class="input-group-prepend">
+            <span class="input-group-text bg-white">
+              <img src="/web/icons/search.svg" alt="">
+            </span>
+          </div>
+          <input type="text" class="form-control" placeholder="Search for a location"
+            aria-label="Search" id="mapSearchInput" />
+        </div>
+      </div>
+
+      <div class="icons-wrapper d-flex flex-column">
+        <div class="navigation-container" id="polygonTool" title="Draw polygon">
+          <img src="/web/icons/polyline.svg" alt="" style="width: 22px; height: 22px;">
+        </div>
+        <div class="divider-container">
+          <img src="/web/icons/horizontal-divider.svg" alt="" style="width: 29px; height: 22px;">
+        </div>
+        <div class="delete-container" id="deleteTool" title="Delete selection">
+          <img src="/web/icons/delete.svg" alt="" style="width: 22px; height: 22px;">
+        </div>
+      </div>
+
+      <div class="map-controls-bottom-right">
+        <button id="clearSelection" class="clear-selection">Clear Selection</button>
+        <div class="map-style" style="display: flex; align-items: center;height:30px">
+          <p for="mapStyle" style="margin-right: 10px;margin-bottom: 15px;">Map Style:</p>
+          <select id="mapStyle" class="select-options" onchange="changeMapStyle()">
+            <option value="streets-v11">Streets</option>
+            <option value="satellite-v9">Satellite</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Download Map Panel -->
+    <div class="card">
+      <div class="card-body">
+        <h5 class="downloading-text" style="font-weight: 800;">Download New Offline Map</h5>
+        <div class="form-group">
+          <label class="values" style="font-weight: 600;" for="regionName">Region Name</label>
+          <input type="text" id="regionName" class="form-control  customizedclass" placeholder="Enter name" />
+        </div>
+
+        <div class="form-group">
+          <label class="values" style="font-weight: 600;">Zoom levels</label>
+          <div class="form-row justify-content-between adjust-position">
+            <!-- Min Zoom -->
+            <div class="col-auto">
+              <div class="custom-select-wrapper">
+                <span class="label-prefix">Min:</span>
+                <select id="minZoom">
+                  <option value="10">10</option>
+                  <option value="11">11</option>
+                  <option value="12">12</option>
+                  <option value="13">13</option>
+                  <option value="14">14</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Max Zoom -->
+            <div class="col-auto">
+              <div class="custom-select-wrapper">
+                <span class="label-prefix">Max:</span>
+                <select id="maxZoom">
+                  <option value="14">14</option>
+                  <option value="15">15</option>
+                  <option value="16" selected>16</option>
+                  <option value="17">17</option>
+                  <option value="18">18</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="d-flex justify-content-end">
+            <button id="downloadButton" class="region-download d-flex align-items-center justify-content-center" onclick="downloadSelectedRegion()">Download Selected Region</button>
+          </div>
+        </div>
+
+        <!-- Dynamic Download Progress Section -->
+        <div class="downloading-office-container d-flex flex-column" id="downloadProgressContainer">
+          <span class="downloading-text" id="downloadingRegionName">Downloading region</span>
+          <div class="d-flex flex-row justify-content-between mt-3">
+            <div class="total-tiles d-flex flex-row">
+              <span class="text-heading">Total tiles: </span>
+              <span class="values" id="totalTilesValue">0</span>
+            </div>
+            <div class="estimated-size d-flex flex-row">
+              <span class="text-heading">Estimated size:</span>
+              <span class="values" id="estimatedSizeValue">0MB</span>
+            </div>
+          </div>
+          <div class="status-container d-flex flex-row mt-3">
+            <span class="text-heading">Status:</span>
+            <span class="values" id="downloadStatusValue">downloading</span>
+          </div>
+          <div class="progress-labels d-flex justify-content-between mt-3 align-items-center">
+            <div>
+              <span class="text-heading">Progress:</span>
+              <span class="values" id="progressPercentageValue">0%</span>
+            </div>
+            <span class="values" style="font-weight: 500;" id="progressTilesValue">(0/0)</span>
+          </div>
+          <div class="progress-bar-container mt-2">
+            <div class="progress-bar-fill" id="progressBarFill" style="width: 0%;"></div>
+          </div>
+          <div class="d-flex mt-2 justify-content-end">
+            <button class="stop-download" id="cancelDownloadBtn" onclick="cancelCurrentDownload()">Stop download</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Offline Maps List -->
+    <div class="offline-maps-container px-3" style="margin-top:10px">
+      <span class="text-heading" style="font-weight: 800;font-size: 16px;">Available offline maps</span>
+      <ul class="offline-maps-list p-0 m-2" id="offlineMapsList">
+        <li class="text-center py-3">
+          <div class="spinner" style="margin: 0 auto;"></div>
+          <p class="mt-2">Loading offline maps...</p>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Bootstrap 4 JS and dependencies -->
+  <script src="/web/js/jquery-3.5.1.slim.min.js"></script>
+  <script src="/web/js/popper.min.js"></script>
+  <script src="/web/js/bootstrap.min.js"></script>
+
+  <!-- Custom JavaScript -->
+  <script src="/web/map-download.js"></script>
+
+  <!-- Success/Error Modal -->
+<div id="mapActionModal" class="modal">
+  <div class="modal-content" style="max-width: 400px;">
+    <div class="modal-header-container d-flex justify-content-between align-items-center mb-3">
+      <span id="modalTitle" class="modal-title-text">Action Complete</span>
+      <img src="/web/icons/close.svg" alt="" style="width: 25px; height: 25px; cursor: pointer;" onclick="closeMapActionModal()">
+    </div>
+    
+    <div class="modal-body">
+      <p id="modalMessage" class="modal-message-text">Operation completed successfully.</p>
+    </div>
+    
+    <div class="d-flex justify-content-center mt-4">
+      <button class="modal-ok-button" onclick="closeMapActionModal()">OK</button>
+    </div>
+  </div>
+</div>
+</body>
+
+</html>

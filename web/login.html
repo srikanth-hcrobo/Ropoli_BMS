@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ropoli Login</title>
+    <link rel="stylesheet" type="text/css" href="/web/login.css">
+    <link rel="icon" href="/web/favicon.ico" />
+    <script src="/web/version.js"></script>
+    <script src="/web/login.js" defer></script>
+</head>
+<body>
+    <div class="background-wrapper">
+        <img src="/web/icons/logo.svg" alt="" class="studio-logo" />
+
+        <!-- Version Display -->
+        <div class="app-version" id="appVersion"></div>
+
+        <div class="ropoli-login-container">
+            <div class="login-container">
+                <div class="logo-container">
+                    <img src="/web/icons/ropoli-hcrobo-logo.svg" alt="">
+                </div>
+
+                <div class="text-container-login">
+                    <div class="login-heading">Login To Your Account</div>
+
+                    <form id="loginForm" class="login-form">
+                        <div class="form-group">
+                            <div class="custom-input-wrapper">
+                                <img src="/web/icons/user.svg" alt="user icon" class="input-icon" />
+                                <div class="input-seperator">
+                                    <img src="/web/icons/logo-seperator.svg" alt="" />
+                                </div>
+                                <input class="form-input" type="email" name="email" id="email" placeholder="Email ID" required />
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="custom-input-wrapper">
+                                <img src="/web/icons/key.svg" alt="key icon" class="input-icon" />
+                                <div class="input-seperator">
+                                    <img src="/web/icons/line.svg" alt="" />
+                                </div>
+                                <input class="form-input" type="password" name="password" id="password" placeholder="Password" required />
+                                <img src="/web/icons/Hide.svg" alt="Show Password" class="toggle-password" id="togglePassword" />
+                            </div>
+                        </div>
+
+                        <div class="link-container">
+                            <a href="/web/forgot-password.html" class="forgot-password-link">Forgot Password</a>
+                        </div>
+
+                        <button type="button" onclick="submitLogin()">Login</button>
+                    </form>
+
+                    <div id="loginMessage"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Display the version from version.js
+        if (typeof APP_VERSION !== 'undefined') {
+            document.getElementById('appVersion').textContent = 'v' + APP_VERSION;
+        }
+    </script>
+</body>
+</html>

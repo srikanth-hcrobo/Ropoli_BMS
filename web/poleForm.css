@@ -1,0 +1,354 @@
+/* === General Layout === */
+#poleInformation {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    font-size: 14px;
+    padding: 20px;
+    background-color: #fff;
+}
+
+#poleInformation .mark-pole {
+    color: rgba(0, 35, 81, 1);
+    font-family: "roboto", sans-serif;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    text-align: center;
+}
+
+/* === Panel Styling === */
+#poleInformation .expandable-panel {
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    background: rgba(255, 255, 255, 1);
+}
+
+#poleInformation .camera-capture-text {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    background: rgba(255, 255, 255, 1);
+    color: rgba(0, 35, 81, 1);
+    font-family: "roboto", sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+}
+
+#poleInformation .ropoli-id {
+    background: rgba(255, 255, 255, 1);
+}
+
+#poleInformation .panel-header {
+    padding: 12px 16px;
+    border-bottom: 1px solid #e0e0e0;
+    background: rgba(255, 255, 255, 1);
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+}
+
+#poleInformation .toggle-icon {
+    font-size: 13px;
+    color: #666;
+}
+
+#poleInformation .panel-content {
+    padding: 16px;
+}
+
+#poleInformation .required-text {
+    font-family: "roboto", sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    text-align: center;
+    color: rgba(0, 35, 81, 1);
+}
+
+/* === Text Classes === */
+#poleInformation .capture-data {
+    display: flex;
+    justify-content: flex-start;
+    font-family: "roboto", sans-serif;
+    font-weight: 600;
+    font-size: 12px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    text-align: center;
+    color: rgba(0, 0, 0, 1);
+    flex-wrap: nowrap;
+}
+
+#poleInformation .panel-content>* {
+    margin: 0 0 12px 0;
+    /* consistent vertical spacing */
+    padding: 0;
+    width: 100%;
+    /* full container width */
+    box-sizing: border-box;
+}
+
+/* Remove bottom margin on last child to avoid extra space */
+#poleInformation .panel-content>*:last-child {
+    margin-bottom: 0;
+}
+
+/* Ensure the button does not have any extra margin/padding pushing it */
+#poleInformation .panel-content button.action-btn {
+    display: block;
+    width: 100%;
+    padding-left: 10px;
+    /* match input padding if needed */
+    padding-right: 10px;
+    box-sizing: border-box;
+}
+
+#poleInformation .no-capture-text {
+    color: #888;
+    font-family: "roboto", sans-serif;
+    font-weight: 300;
+    font-style: italic;
+    font-size: 12px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    text-align: center;
+    display: flex;
+    justify-content: flex-start;
+}
+
+/* === Form Elements === */
+#poleInformation .formRow {
+    margin-bottom: 15px;
+}
+
+#poleInformation label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+#poleInformation .multiple-file {
+    padding: 1px 10px;
+    width: 100%;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+#poleInformation .completion-row {
+    display: flex;
+    background: none;
+    border: none;
+}
+
+#poleInformation .completion-row label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 500;
+}
+
+#poleInformation .completion-row input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+}
+
+/* === Button Styling === */
+#poleInformation .action-btn {
+    background-color: #104f8b;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    padding: 10px;
+    font-size: 12px;
+    cursor: pointer;
+    width: 100%;
+    transition: background-color 0.2s ease;
+}
+
+#poleInformation .downguy-text {
+    display: flex;
+    justify-content: flex-end;
+    font-family: "roboto", sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    text-align: center;
+    color: rgba(29, 129, 249, 1);
+    cursor: pointer;
+}
+
+#poleInformation .attach-images {
+    display: flex;
+    justify-content: flex-start;
+    font-family: "roboto", sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    text-align: center;
+}
+
+#poleInformation .action-btn:hover {
+    background-color: #0d3f71;
+}
+
+/* === Misc === */
+#fileList {
+    font-style: italic;
+    color: #666;
+}
+
+/* === Additional styles for form elements === */
+#poleInformation input[type="text"],
+#poleInformation input[type="number"],
+#poleInformation select {
+    width: 100%;
+    padding: 8px 10px;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+#poleInformation input[type="text"]:focus,
+#poleInformation input[type="number"]:focus,
+#poleInformation select:focus {
+    outline: none;
+    border-color: #3498db;
+}
+
+/* === Tab content === */
+#poleInformation .tab-content {
+    display: none;
+}
+
+#poleInformation .tab-content.active {
+    display: block;
+}
+
+/* === Downguy sections === */
+#poleInformation .downguy-section {
+    margin-bottom: 15px;
+}
+
+#poleInformation .downguy-section .panel-header h5 {
+    margin: 0;
+    font-size: 14px;
+    color: rgba(0, 35, 81, 1);
+}
+
+#poleInformation .remove-btn {
+    background-color: #ff3333;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+#poleInformation .remove-btn:hover {
+    background-color: #cc0000;
+}
+
+/* === File preview === */
+#poleInformation .file-preview-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 150px;
+    overflow-y: auto;
+}
+
+#poleInformation .file-preview {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    background-color: #f5f5f5;
+    border-radius: 4px;
+}
+
+#poleInformation .file-name {
+    font-size: 12px;
+    color: #666;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    flex: 1;
+    margin-right: 10px;
+}
+
+#poleInformation .remove-file-btn {
+    background: none;
+    border: none;
+    color: #ff3333;
+    cursor: pointer;
+    font-size: 16px;
+    padding: 0;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#poleInformation .remove-file-btn:hover {
+    color: #cc0000;
+}
+
+/* === Captures list === */
+#poleInformation .captures-list {
+    margin: 10px 0;
+}
+
+#poleInformation .capture-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    background-color: #f8f8f8;
+    border-radius: 4px;
+    margin-bottom: 8px;
+    font-size: 12px;
+}
+
+#poleInformation .capture-item .status {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: #666;
+    font-style: italic;
+}
+
+/* === Spinner === */
+#poleInformation .spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid #f3f3f3;
+    border-top: 2px solid #3498db;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* === Error states === */
+#poleInformation .error-field {
+    border-color: #ff3333 !important;
+    background-color: #fff8f8 !important;
+}
+
+/* === Panel collapsed state === */
+#poleInformation .panel-content.collapsed {
+    display: none;
+}
